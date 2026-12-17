@@ -97,6 +97,10 @@
         "share_on_facebook": "Поділитися на Facebook",
         "share_on_twitter": "Поділитися на платформі X",
         "share_on_pinterest": "Прикріпити на Pinterest"
+      },
+      "links": {
+        "facebook": "https://www.facebook.com/myplanet.ukraine?locale=uk_UA",
+        "instagram": "https://www.instagram.com/myplanet.ukraine/"
       }
     },
     "continue_shopping": "Продовжити покупки",
