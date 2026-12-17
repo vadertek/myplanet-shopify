@@ -97,7 +97,7 @@
         "title": "Засоби для чистого дому",
         "columns": "4",
         "button_text": "Переглянути всі засоби",
-        "button_link": "shopify://collections/all"
+        "button_link": "shopify://collections/test-2"
       }
     },
     "mp-product-trust": {
@@ -113,7 +113,15 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "label": "Гіпоалергенні формули"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5.jpg",
+            "label": "Без мікропластику"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_2.jpg",
+            "label": "Формули на рослинній основі"
           }
         },
         "item_2": {
@@ -125,19 +133,15 @@
         "item_3": {
           "type": "item",
           "settings": {
-            "label": "Без EDTA"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_3.jpg",
+            "label": "Не тестується на тваринах"
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "label": "Без барвників"
-          }
-        },
-        "item_5": {
-          "type": "item",
-          "settings": {
-            "label": "Без нітромускусів"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_4.jpg",
+            "label": "100% придатна до переробки упаковка"
           }
         },
         "item_6": {
@@ -149,14 +153,14 @@
       },
       "block_order": [
         "item_1",
+        "item_5",
         "item_2",
         "item_3",
         "item_4",
-        "item_5",
         "item_6"
       ],
       "settings": {
-        "title": "Усе важливе — всередині",
+        "title": "Турбота в кожній деталі",
         "text": "Формули Baby Planet створені для ефективного очищення та дбайливого догляду за дитячими речами."
       }
     },
