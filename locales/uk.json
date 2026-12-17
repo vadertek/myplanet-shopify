@@ -2246,10 +2246,10 @@
         "loading_title": "Оформлення замовлення - {{shopName}}",
         "google_map_title": "Карта Google",
         "confirm_order_button_label": "Підтвердити замовлення",
-        "submit_order_button_label": "Надіслати замовлення",
+        "submit_order_button_label": "Замовити",
         "submit_for_review_button_label": "Надіслати на розгляд",
         "submit_for_review_notice_label": "Оплата не буде здійснена, доки ваше замовлення не буде перевірено",
-        "continue_to_payment_plans_button_label": "Перейти до планів оплати",
+        "continue_to_payment_plans_button_label": "Перейти до способів оплати",
         "back_button_label": "Повернення",
         "choose_delivery_strategy": "Виберіть спосіб доставки",
         "autocomplete_zero_item": "Немає доступних товарів",
@@ -2321,7 +2321,8 @@
         },
         "pay_now_button_label": "Купити зараз",
         "page_title": "Оформлення замовлення",
-        "complete_purchase_button_label": "Оформити замовлення"
+        "complete_purchase_button_label": "Оформити замовлення",
+        "authenticate_purchase_button_label": "Підтвердити платіж"
       },
       "payment_errors": {
         "cannot_verify": "Платіжні реквізити не вдалося перевірити. Перевірте дані картки та повторіть спробу.",
