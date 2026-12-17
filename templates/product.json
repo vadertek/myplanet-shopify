@@ -123,45 +123,50 @@
         "item_1": {
           "type": "item",
           "settings": {
-            "label": "Гіпоалергенні формули"
-          }
-        },
-        "item_2": {
-          "type": "item",
-          "settings": {
-            "label": "Без хлору"
-          }
-        },
-        "item_3": {
-          "type": "item",
-          "settings": {
-            "label": "Без EDTA"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5.jpg",
+            "label": "Без мікропластику"
           }
         },
         "item_4": {
           "type": "item",
           "settings": {
-            "label": "Без барвників"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_3.jpg",
+            "label": "Не тестується на тваринах"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "label": "Без хлору"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_4.jpg",
+            "label": "100% придатна до переробки упаковка"
           }
         },
         "item_5": {
           "type": "item",
           "settings": {
-            "label": "Без нітромускусів"
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_2.jpg",
+            "label": "Формули на рослинній основі"
           }
         },
         "item_6": {
           "type": "item",
           "settings": {
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_2.jpg",
             "label": "Для щоденного використання"
           }
         }
       },
       "block_order": [
         "item_1",
-        "item_2",
-        "item_3",
         "item_4",
+        "item_3",
+        "item_2",
         "item_5",
         "item_6"
       ],
