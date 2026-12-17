@@ -61,7 +61,7 @@
           "settings": {
             "image": "shopify://shop_images/image_205_488231a7-8f86-4731-b98c-fe8312756f28.png",
             "title": "Для кухні",
-            "link": "",
+            "link": "shopify://collections/for-the-kitchen",
             "collection": ""
           }
         },
@@ -115,7 +115,7 @@
           "settings": {
             "image": "shopify://shop_images/image_205-1.png",
             "title": "Гіпоалергенні формули",
-            "link": "",
+            "link": "shopify://collections/hypoallergenic-products",
             "collection": ""
           }
         },
@@ -196,7 +196,7 @@
           "settings": {
             "image": "shopify://shop_images/image_205-9.png",
             "title": "Для прання",
-            "link": "",
+            "link": "shopify://collections/for-laundry",
             "collection": ""
           }
         },
