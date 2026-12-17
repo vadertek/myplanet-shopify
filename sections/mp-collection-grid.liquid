@@ -26,18 +26,7 @@
             <div class="grid grid-cols-2 gap-5 pt-8 md:grid-cols-4 md:gap-7 md:pt-10">
               {%- for product in block.settings.products -%}
                 <article class="relative flex min-w-0 flex-col">
-                  <a href="{{ product.url }}" class="mb-4 flex aspect-square w-full items-center justify-center overflow-hidden md:mb-7">
-                    {%- if product.featured_image -%}
-                      <img
-                        class="h-full w-full object-contain"
-                        src="{{ product.featured_image | image_url: width: 700 }}"
-                        alt="{{ product.title | escape }}"
-                        loading="lazy"
-                      >
-                    {%- else -%}
-                      <img class="h-full w-full object-contain" src="{{ 'product.webp' | asset_url }}" alt="{{ product.title | escape }}" loading="lazy">
-                    {%- endif -%}
-                  </a>
+                  {% render 'mp-product-card-image', product: product %}
 
                   <div class="flex flex-1 flex-col items-stretch md:items-start">
                     <a href="{{ product.url }}">
