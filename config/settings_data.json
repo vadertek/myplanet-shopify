@@ -136,12 +136,25 @@
       },
       "header": {
         "type": "header",
-        "settings": {}
+        "settings": {
+          "top_bar": "Безкоштовна доставка від 1000 грн"
+        }
       },
       "footer": {
         "type": "footer",
         "settings": {
-          "footer_title": "Підпишіться на новини та спеціальні пропозиції"
+          "footer_title": "Підпишіться на новини та спеціальні пропозиції",
+          "newsletter_success": "Дякуємо! Ви підписалися на новини My Planet.",
+          "my_title": "My Planet",
+          "baby_title": "Baby Planet",
+          "menu_title": "Меню",
+          "help_title": "Допомога",
+          "baby_menu": "footer",
+          "my_menu": "myplanet-menu",
+          "main_menu": "myplanet-menu",
+          "help_menu": "help-menu",
+          "instagram_url": "https://www.instagram.com/myplanet.ukraine/",
+          "facebook_url": "https://www.facebook.com/myplanet.ukraine?locale=uk_UA"
         }
       }
     },

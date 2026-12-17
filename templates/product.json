@@ -127,6 +127,13 @@
             "label": "Без мікропластику"
           }
         },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_2.jpg",
+            "label": "Формули на рослинній основі"
+          }
+        },
         "item_4": {
           "type": "item",
           "settings": {
@@ -147,13 +154,6 @@
             "label": "100% придатна до переробки упаковка"
           }
         },
-        "item_5": {
-          "type": "item",
-          "settings": {
-            "icon": "shopify://shop_images/magnific_show-frontal-view_cpa2fFI0eP_5_2.jpg",
-            "label": "Формули на рослинній основі"
-          }
-        },
         "item_6": {
           "type": "item",
           "settings": {
@@ -164,14 +164,14 @@
       },
       "block_order": [
         "item_1",
+        "item_5",
         "item_4",
         "item_3",
         "item_2",
-        "item_5",
         "item_6"
       ],
       "settings": {
-        "title": "Усе важливе — всередині",
+        "title": "Турбота в кожній деталі",
         "text": "Формули My Planet створені для ефективного очищення та дбайливого догляду за вашим домом."
       }
     },
@@ -181,7 +181,7 @@
         "title": "Усе необхідне в одному наборі",
         "text": "Набори My Planet поєднують засоби для різних хатніх справ. Зручне рішення для першої покупки або для щоденного використання.",
         "button_text": "Переглянути набори",
-        "button_link": "shopify://collections/frontpage"
+        "button_link": "shopify://collections/sets"
       }
     },
     "mp-product-places": {
@@ -191,35 +191,35 @@
           "type": "card",
           "settings": {
             "label": "Скло та дзеркала",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
             "label": "Кухня",
-            "link": ""
+            "link": "shopify://collections/for-the-kitchen"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
             "label": "Прання",
-            "link": ""
+            "link": "shopify://collections/for-laundry"
           }
         },
         "card_4": {
           "type": "card",
           "settings": {
             "label": "Універсальне прибирання",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         },
         "card_5": {
           "type": "card",
           "settings": {
             "label": "Ванна кімната",
-            "link": ""
+            "link": "shopify://collections/all"
           }
         }
       },
@@ -367,7 +367,7 @@
       "settings": {
         "title": "Життя між прибираннями — в <strong>Instagram</strong>",
         "button_text": "Підписатися",
-        "button_link": ""
+        "button_link": "https://www.instagram.com/myplanet.ukraine/"
       }
     },
     "mp_faq": {
