@@ -180,21 +180,21 @@
           "type": "card",
           "settings": {
             "label": "Для іграшок і поверхонь",
-            "link": ""
+            "link": "shopify://collections/for-the-little"
           }
         },
         "card_2": {
           "type": "card",
           "settings": {
             "label": "Для посуду",
-            "link": ""
+            "link": "shopify://collections/test-2"
           }
         },
         "card_3": {
           "type": "card",
           "settings": {
             "label": "Для прання",
-            "link": ""
+            "link": "shopify://collections/for-the-little"
           }
         }
       },
@@ -374,7 +374,7 @@
       "settings": {
         "title": "Життя між прибираннями — в <strong>Instagram</strong>",
         "button_text": "Підписатися",
-        "button_link": ""
+        "button_link": "https://www.instagram.com/myplanet.ukraine/"
       }
     },
     "mp_faq": {
