@@ -107,7 +107,7 @@
         "title": "Засоби для чистого дому",
         "columns": "5",
         "button_text": "Переглянути всі засоби",
-        "button_link": "shopify://collections/all"
+        "button_link": "shopify://collections/frontpage"
       }
     },
     "mp-product-trust": {
