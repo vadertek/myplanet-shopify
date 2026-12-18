@@ -334,6 +334,28 @@
         "mobile_bg": "#F7F4EE"
       }
     },
+    "mp_before_after_8V384E": {
+      "type": "mp-before-after",
+      "name": "MP Before / After",
+      "settings": {
+        "before_image": "shopify://shop_images/after_9c2da818-621e-4d0a-a2cc-9b732894c6bd.png",
+        "after_image": "shopify://shop_images/before_031d88f2-0cae-4e0e-897e-3b56358f4619.png",
+        "before_image_mobile": "shopify://shop_images/after_887714c9-4529-4a7a-a8dd-e283ada64125.png",
+        "after_image_mobile": "shopify://shop_images/before_ab5e2505-6ddc-4d42-a3bd-2f727521f4a9.png",
+        "start_position": 60,
+        "after_label": "After",
+        "before_label": "Before",
+        "rating": "4.9/5 • 12 000+ покупців",
+        "title": "ТУРБОТА ВІД  ПЕРШОГО ДОТИКУ",
+        "subtitle": "Ніжна дитяча шкіра з почервонінням та подразненням.",
+        "button_text": "Замовити зараз",
+        "button_link": "",
+        "text_color": "#9A4A1F",
+        "stars_color": "#E8A317",
+        "button_color": "#3FA11F",
+        "mobile_bg": "#F7F4EE"
+      }
+    },
     "mp-home-treasures": {
       "type": "mp-home-treasures",
       "blocks": {
@@ -495,6 +517,7 @@
     "mp-home-reviews",
     "mp-home-bottle",
     "mp_before_after_wHGX3B",
+    "mp_before_after_8V384E",
     "mp-home-treasures",
     "mp-home-knowlege",
     "mp-home-community",
