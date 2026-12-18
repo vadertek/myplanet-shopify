@@ -12,7 +12,7 @@
 -%}
 
 <div class="hidden md:block">
-  {% render 'mp-breadcrumb' %}
+  {% render 'mp-breadcrumb', title: section.settings.breadcrumb_title %}
 </div>
 
 <section class="relative mt-0 overflow-hidden bg-[#EEF1F3] md:mt-5" style="--hero-title: {{ section.settings.title_color }}; --hero-text: {{ section.settings.text_color }};">
@@ -75,6 +75,13 @@
     {
       "type": "header",
       "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "breadcrumb_title",
+      "label": "Breadcrumb title",
+      "default": "Усі товари",
+      "info": "Leave empty to use the page title."
     },
     {
       "type": "text",
