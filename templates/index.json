@@ -317,6 +317,9 @@
       "name": "MP Before / After",
       "settings": {
         "before_image": "shopify://shop_images/Hero_Block_b7596b68-303e-44a2-bcc1-eddf41083f41.png",
+        "after_image": "shopify://shop_images/Hero_Block-1_64b952d6-d109-4853-acf9-a0a7569217be.png",
+        "before_image_mobile": "shopify://shop_images/Hero_Block_250b876c-df34-4845-8b84-2fdfe5b666a3.png",
+        "after_image_mobile": "shopify://shop_images/Hero_Block-1_92b0dd7a-8838-45b2-a5e5-9139c962085c.png",
         "start_position": 60,
         "after_label": "After",
         "before_label": "Before",
