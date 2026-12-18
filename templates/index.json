@@ -312,6 +312,25 @@
         "button_text_color": "#ffffff"
       }
     },
+    "mp_before_after_wHGX3B": {
+      "type": "mp-before-after",
+      "name": "MP Before / After",
+      "settings": {
+        "before_image": "shopify://shop_images/Hero_Block_b7596b68-303e-44a2-bcc1-eddf41083f41.png",
+        "start_position": 60,
+        "after_label": "After",
+        "before_label": "Before",
+        "rating": "4.9/5 • 12 000+ покупців",
+        "title": "ТУРБОТА ВІД  ПЕРШОГО ДОТИКУ",
+        "subtitle": "Ніжна дитяча шкіра з почервонінням та подразненням.",
+        "button_text": "Замовити зараз",
+        "button_link": "",
+        "text_color": "#9A4A1F",
+        "stars_color": "#E8A317",
+        "button_color": "#3FA11F",
+        "mobile_bg": "#F7F4EE"
+      }
+    },
     "mp-home-treasures": {
       "type": "mp-home-treasures",
       "blocks": {
@@ -472,6 +491,7 @@
     "mp-home-turtle",
     "mp-home-reviews",
     "mp-home-bottle",
+    "mp_before_after_wHGX3B",
     "mp-home-treasures",
     "mp-home-knowlege",
     "mp-home-community",
