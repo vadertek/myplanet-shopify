@@ -1,0 +1,31 @@
+{%- comment -%}
+  HighLevel (go.myplanet.in.ua) inline form.
+  form_embed.js resizes the iframe to the form's height.
+  Usage: {% render 'mp-hl-form' %}
+         {% render 'mp-hl-form', form_id: 'otherFormId', form_name: 'Other form', height: 600 %}
+{%- endcomment -%}
+{%- liquid
+  assign hl_form_id = form_id | default: 'baZYBayWf2JBhU8F5RjM'
+  assign hl_form_name = form_name | default: 'B2C Contact Form'
+  assign hl_height = height | default: 708
+-%}
+<iframe
+  src="https://go.myplanet.in.ua/widget/form/{{ hl_form_id }}"
+  style="width:100%;height:{{ hl_height }}px;border:none;border-radius:15px"
+  id="inline-{{ hl_form_id }}"
+  data-layout="{'id':'INLINE'}"
+  data-trigger-type="alwaysShow"
+  data-trigger-value=""
+  data-activation-type="alwaysActivated"
+  data-activation-value=""
+  data-deactivation-type="neverDeactivate"
+  data-deactivation-value=""
+  data-form-name="{{ hl_form_name | escape }}"
+  data-height="{{ hl_height }}"
+  data-layout-iframe-id="inline-{{ hl_form_id }}"
+  data-form-id="{{ hl_form_id }}"
+  data-cookie-consent="true"
+  data-cookie-consent-provider="auto"
+  title="{{ hl_form_name | escape }}"
+></iframe>
+<script src="https://go.myplanet.in.ua/js/form_embed.js" defer></script>

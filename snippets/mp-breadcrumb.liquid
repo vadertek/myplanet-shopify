@@ -38,6 +38,11 @@
       assign parent_url = blog.url
       assign current_title = article.title
   endcase
+
+  # Optional override: render 'mp-breadcrumb', title: 'Усі товари'
+  if title != blank
+    assign current_title = title
+  endif
 -%}
 
 <nav class="mx-auto max-w-360 px-4 pt-5 md:px-8" aria-label="Breadcrumb">

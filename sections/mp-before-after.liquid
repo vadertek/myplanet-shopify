@@ -1,0 +1,380 @@
+{%- comment -%}
+  Before / After comparison hero.
+  Desktop: drag slider over two images, content on the left (sizes as in mp-prodinfo-hero).
+  Mobile: own pair of images, content below the slider so it never blocks dragging.
+  The "after" image is the top layer, shown left of the handle.
+{%- endcomment -%}
+{%- liquid
+  assign text_color = section.settings.text_color
+  assign start = section.settings.start_position
+-%}
+
+{%- capture rating -%}
+  {%- if section.settings.rating != blank -%}
+    <div class="flex items-center gap-3">
+      <span class="flex gap-1" style="color: {{ section.settings.stars_color }};" aria-hidden="true">
+        {%- for star in (1..5) -%}
+          <svg class="h-5 w-5 fill-current" viewBox="0 0 20 20" focusable="false"><path d="M10 1.5l2.57 5.2 5.74.83-4.15 4.05.98 5.72L10 14.6l-5.14 2.7.98-5.72L1.69 7.53l5.74-.83L10 1.5z"></path></svg>
+        {%- endfor -%}
+      </span>
+      <span class="font-montserrat-reg text-sm">{{ section.settings.rating }}</span>
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture button -%}
+  {%- if section.settings.button_text != blank -%}
+    <a
+      href="{{ section.settings.button_link | default: '#' }}"
+      class="flex items-center justify-center rounded-2xl px-6 py-3 text-center font-montserrat-bold text-sm font-bold text-white transition duration-200 hover:-translate-y-0.5 hover:opacity-90 hover:shadow-[0_14px_28px_rgba(0,0,0,0.12)] md:w-fit md:min-w-52"
+      style="background-color: {{ section.settings.button_color }};"
+    >
+      {{ section.settings.button_text | escape }}
+    </a>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture handle_knob -%}
+  <span class="absolute inset-y-0 left-(--ba-pos) w-px -translate-x-1/2 bg-white/80" aria-hidden="true"></span>
+  <button
+    type="button"
+    class="absolute top-1/2 left-(--ba-pos) z-20 flex h-9 w-14 -translate-x-1/2 -translate-y-1/2 cursor-ew-resize items-center justify-center gap-3 rounded-full bg-white/75 text-dark-blue/70 shadow-[0_4px_16px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-transform hover:scale-105 focus-visible:scale-105 focus-visible:outline-2 focus-visible:outline-white"
+    role="slider"
+    aria-label="{{ section.settings.before_label | escape }} / {{ section.settings.after_label | escape }}"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="{{ start }}"
+    data-ba-handle
+  >
+    <svg class="h-3 w-2" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="M6.5 1 1.5 6l5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="h-3 w-2" viewBox="0 0 8 12" fill="none" aria-hidden="true"><path d="m1.5 1 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+{%- endcapture -%}
+
+{%- assign label_class = 'pointer-events-none absolute top-4 z-10 rounded-full bg-white/85 px-3.5 py-1.5 font-nunito text-[12px] leading-none text-dark-blue/80 backdrop-blur-sm md:top-6 md:text-[13px]' -%}
+
+<section id="mp-before-after-{{ section.id }}" class="relative overflow-hidden" style="color: {{ text_color }};">
+  {%- comment -%} ===== Desktop ===== {%- endcomment -%}
+  <div
+    class="relative hidden touch-pan-y select-none md:block"
+    style="--ba-pos: {{ start }}%;"
+    data-ba
+  >
+    {%- if section.settings.before_image != blank -%}
+      <img
+        class="pointer-events-none block max-h-180 w-full object-cover"
+        src="{{ section.settings.before_image | image_url: width: 2400 }}"
+        alt="{{ section.settings.before_label | escape }}"
+        width="{{ section.settings.before_image.width }}"
+        height="{{ section.settings.before_image.height }}"
+        loading="lazy"
+        draggable="false"
+      >
+    {%- else -%}
+      <div class="aspect-2/1 max-h-180 w-full bg-[#E9E4DC]">{{ 'lifestyle-1' | placeholder_svg_tag: 'h-full w-full opacity-40' }}</div>
+    {%- endif -%}
+
+    <div class="pointer-events-none absolute inset-0 [clip-path:inset(0_calc(100%_-_var(--ba-pos))_0_0)]">
+      {%- if section.settings.after_image != blank -%}
+        <img
+          class="block h-full w-full object-cover"
+          src="{{ section.settings.after_image | image_url: width: 2400 }}"
+          alt="{{ section.settings.after_label | escape }}"
+          loading="lazy"
+          draggable="false"
+        >
+      {%- else -%}
+        <div class="h-full w-full bg-[#F4F1EC]">{{ 'lifestyle-2' | placeholder_svg_tag: 'h-full w-full opacity-40' }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.after_label != blank -%}
+      <span class="{{ label_class }} left-[28%]">{{ section.settings.after_label | escape }}</span>
+    {%- endif -%}
+    {%- if section.settings.before_label != blank -%}
+      <span class="{{ label_class }} right-6">{{ section.settings.before_label | escape }}</span>
+    {%- endif -%}
+
+    {{ handle_knob }}
+
+    <div class="absolute top-1/2 left-10 z-10 flex max-w-[min(37.5rem,45%)] -translate-y-1/2 flex-col gap-4" data-ba-content>
+      {{ rating }}
+      {%- if section.settings.title != blank -%}
+        <h2 class="font-montserrat-bold text-[44px] leading-none font-bold">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="max-w-140 font-montserrat-reg text-[20px] leading-[1.1]">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      {{ button }}
+    </div>
+  </div>
+
+  {%- comment -%} ===== Mobile ===== {%- endcomment -%}
+  <div class="md:hidden">
+    <div
+      class="relative aspect-4/5 touch-pan-y overflow-hidden select-none"
+      style="--ba-pos: {{ start }}%;"
+      data-ba
+    >
+      {%- liquid
+        assign before_mob = section.settings.before_image_mobile | default: section.settings.before_image
+        assign after_mob = section.settings.after_image_mobile | default: section.settings.after_image
+      -%}
+      {%- if before_mob != blank -%}
+        <img
+          class="pointer-events-none absolute inset-0 h-full w-full object-cover"
+          src="{{ before_mob | image_url: width: 1000 }}"
+          alt="{{ section.settings.before_label | escape }}"
+          loading="lazy"
+          draggable="false"
+        >
+      {%- else -%}
+        <div class="absolute inset-0 bg-[#E9E4DC]">{{ 'lifestyle-1' | placeholder_svg_tag: 'h-full w-full opacity-40' }}</div>
+      {%- endif -%}
+
+      <div class="pointer-events-none absolute inset-0 [clip-path:inset(0_calc(100%_-_var(--ba-pos))_0_0)]">
+        {%- if after_mob != blank -%}
+          <img
+            class="h-full w-full object-cover"
+            src="{{ after_mob | image_url: width: 1000 }}"
+            alt="{{ section.settings.after_label | escape }}"
+            loading="lazy"
+            draggable="false"
+          >
+        {%- else -%}
+          <div class="h-full w-full bg-[#F4F1EC]">{{ 'lifestyle-2' | placeholder_svg_tag: 'h-full w-full opacity-40' }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.after_label != blank -%}
+        <span class="{{ label_class }} left-4">{{ section.settings.after_label | escape }}</span>
+      {%- endif -%}
+      {%- if section.settings.before_label != blank -%}
+        <span class="{{ label_class }} right-4">{{ section.settings.before_label | escape }}</span>
+      {%- endif -%}
+
+      {{ handle_knob }}
+    </div>
+
+    <div class="flex flex-col gap-4 px-4 pt-7 pb-10" style="background-color: {{ section.settings.mobile_bg }};">
+      {{ rating }}
+      {%- if section.settings.title != blank -%}
+        <h2 class="font-montserrat-bold text-[32px] leading-none font-bold">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.subtitle != blank -%}
+        <p class="font-montserrat-reg text-[16px] leading-[1.25]">{{ section.settings.subtitle }}</p>
+      {%- endif -%}
+      {{ button }}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const ROOT_ID = {{ 'mp-before-after-' | append: section.id | json }};
+
+    function initSlider(el) {
+      if (el.baReady) return;
+      el.baReady = true;
+
+      const handle = el.querySelector('[data-ba-handle]');
+      let pos = parseFloat(getComputedStyle(el).getPropertyValue('--ba-pos')) || 50;
+      let dragging = false;
+      let startX = 0;
+      let moved = false;
+
+      function set(value) {
+        pos = Math.max(0, Math.min(100, value));
+        el.style.setProperty('--ba-pos', pos + '%');
+        if (handle) handle.setAttribute('aria-valuenow', String(Math.round(pos)));
+      }
+
+      function percent(event) {
+        const rect = el.getBoundingClientRect();
+        return ((event.clientX - rect.left) / rect.width) * 100;
+      }
+
+      el.addEventListener('pointerdown', (event) => {
+        if (event.target.closest('[data-ba-content]')) return;
+        if (event.pointerType === 'mouse' && event.button !== 0) return;
+        dragging = true;
+        moved = false;
+        startX = event.clientX;
+        el.setPointerCapture(event.pointerId);
+        // Mouse/pen jump to the click point; touch waits for a horizontal move so a tap-scroll does not jump.
+        if (event.pointerType !== 'touch') set(percent(event));
+      });
+
+      el.addEventListener('pointermove', (event) => {
+        if (!dragging) return;
+        if (Math.abs(event.clientX - startX) > 3) moved = true;
+        if (moved || event.pointerType !== 'touch') set(percent(event));
+      });
+
+      function stop(event) {
+        if (!dragging) return;
+        if (event.type === 'pointerup' && event.pointerType === 'touch' && !moved) set(percent(event));
+        dragging = false;
+      }
+      el.addEventListener('pointerup', stop);
+      el.addEventListener('pointercancel', stop);
+
+      if (handle) {
+        handle.addEventListener('keydown', (event) => {
+          const step = event.shiftKey ? 10 : 5;
+          if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') set(pos - step);
+          else if (event.key === 'ArrowRight' || event.key === 'ArrowUp') set(pos + step);
+          else if (event.key === 'Home') set(0);
+          else if (event.key === 'End') set(100);
+          else return;
+          event.preventDefault();
+        });
+      }
+    }
+
+    function init() {
+      const root = document.getElementById(ROOT_ID);
+      if (root) root.querySelectorAll('[data-ba]').forEach(initSlider);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    document.addEventListener('shopify:section:load', (event) => {
+      if (event.target && event.target.querySelector('#' + ROOT_ID)) init();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MP Before / After",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Desktop images"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before (right side)",
+      "info": "Both desktop images should have the same size."
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After (left side)"
+    },
+    {
+      "type": "header",
+      "content": "Mobile images"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image_mobile",
+      "label": "Before (right side)",
+      "info": "Portrait 4:5. Falls back to the desktop image."
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image_mobile",
+      "label": "After (left side)"
+    },
+    {
+      "type": "header",
+      "content": "Slider"
+    },
+    {
+      "type": "range",
+      "id": "start_position",
+      "label": "Start position",
+      "min": 10,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After label",
+      "default": "After"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before label",
+      "default": "Before"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "rating",
+      "label": "Rating",
+      "default": "4.9/5 • 12 000+ покупців"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "ТУРБОТА ВІД <br> ПЕРШОГО ДОТИКУ"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Ніжна дитяча шкіра з почервонінням та подразненням."
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text",
+      "default": "Замовити зараз"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#9A4A1F"
+    },
+    {
+      "type": "color",
+      "id": "stars_color",
+      "label": "Stars color",
+      "default": "#E8A317"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button color",
+      "default": "#3FA11F"
+    },
+    {
+      "type": "color",
+      "id": "mobile_bg",
+      "label": "Mobile content background",
+      "default": "#F7F4EE"
+    }
+  ],
+  "presets": [
+    {
+      "name": "MP Before / After"
+    }
+  ]
+}
+{% endschema %}

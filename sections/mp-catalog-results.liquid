@@ -1,0 +1,393 @@
+{%- comment -%}
+  Filters, toolbar and product grid for the All products page (sections/mp-catalog-grid.liquid).
+  Not placed in any template: the page fetches it from a collection URL through the
+  Section Rendering API, e.g. /collections/all?filter.v.price.lte=500&section_id=mp-catalog-results,
+  because native filters and sorting only exist in a collection context.
+  The page swaps in the three parts marked with data-catalog-filters,
+  data-catalog-drawer-footer and data-catalog-main.
+{%- endcomment -%}
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+
+  assign active_count = 0
+  for filter in collection.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+
+  assign products_count = collection.products_count
+  assign mod10 = products_count | modulo: 10
+  assign mod100 = products_count | modulo: 100
+  assign products_word = 'general.custom.products_many' | t
+  if mod10 == 1 and mod100 != 11
+    assign products_word = 'general.custom.products_one' | t
+  elsif mod10 >= 2 and mod10 <= 4
+    if mod100 < 12 or mod100 > 14
+      assign products_word = 'general.custom.products_few' | t
+    endif
+  endif
+
+  assign current_sort_name = ''
+  for option in collection.sort_options
+    if option.value == sort_by
+      assign current_sort_name = option.name
+    endif
+  endfor
+
+  assign chevron = '<svg class="h-3 w-3 shrink-0" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+  assign close_icon = '<svg class="h-2.5 w-2.5" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  assign filter_icon = '<svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 5h7M13.5 5h4M2.5 10h3M9.5 10h8M2.5 15h9M15.5 15h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="5" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="7.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="15" r="2" stroke="currentColor" stroke-width="1.4"/></svg>'
+  assign chip_class = 'inline-flex h-8 items-center gap-2.5 rounded-full bg-[#EAF3FB] px-3 font-nunito text-[14px] leading-none text-dark-blue transition hover:bg-[#D5E7F6]'
+  assign price_input_class = 'h-9 w-full min-w-0 rounded-full border border-[#C0D7ED] bg-white px-3 text-center text-[14px] text-dark-blue outline-none [appearance:textfield] focus:border-main-blue [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none'
+-%}
+
+{%- capture sort_menu_items -%}
+  {%- for option in collection.sort_options -%}
+    <li role="none">
+      <button
+        type="button"
+        role="option"
+        aria-selected="{% if option.value == sort_by %}true{% else %}false{% endif %}"
+        class="w-full cursor-pointer px-4 py-2 font-nunito text-[14px] leading-tight whitespace-nowrap transition {% if option.value == sort_by %}bg-main-blue font-bold text-white{% else %}text-main-blue hover:bg-[#EAF3FB]{% endif %}"
+        data-catalog-sort-option="{{ option.value | escape }}"
+      >
+        {{- option.name | escape -}}
+      </button>
+    </li>
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- paginate collection.products by 24 -%}
+  {%- comment -%} ===== Part 1: filters (inside the page's form) ===== {%- endcomment -%}
+  <div class="min-h-0 flex-1 overflow-y-auto px-4 pb-6 md:overflow-hidden md:px-0 md:pb-0" data-catalog-filters>
+    <input type="hidden" name="sort_by" value="{{ sort_by }}" data-catalog-sort-input>
+
+    {%- if active_count > 0 -%}
+      <div class="flex flex-wrap gap-2 pt-4">
+        {%- for filter in collection.filters -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+              {%- liquid
+                assign min_label = filter.min_value.value | money_without_trailing_zeros | strip_html
+                assign max_label = filter.max_value.value | money_without_trailing_zeros | strip_html
+                if filter.min_value.value != null and filter.max_value.value != null
+                  assign price_label = min_label | append: ' – ' | append: max_label
+                elsif filter.max_value.value != null
+                  assign price_label = 'general.custom.price_up_to' | t | append: ' ' | append: max_label
+                else
+                  assign price_label = 'general.custom.price_from' | t | downcase | append: ' ' | append: min_label
+                endif
+              -%}
+              <a
+                href="{{ filter.url_to_remove }}"
+                class="{{ chip_class }}"
+                data-catalog-link
+                aria-label="{{ 'general.custom.remove_filter' | t | escape }}: {{ price_label | escape }}"
+              >
+                {{ price_label }}
+                {{ close_icon }}
+              </a>
+            {%- endif -%}
+          {%- else -%}
+            {%- for value in filter.active_values -%}
+              <a
+                href="{{ value.url_to_remove }}"
+                class="{{ chip_class }}"
+                data-catalog-link
+                aria-label="{{ 'general.custom.remove_filter' | t | escape }}: {{ value.label | escape }}"
+              >
+                {{ value.label }}
+                {{ close_icon }}
+              </a>
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pt-2">
+      {%- for filter in collection.filters -%}
+        {%- liquid
+          assign is_open = false
+          if filter.type == 'price_range'
+            assign is_open = true
+          elsif filter.active_values.size > 0
+            assign is_open = true
+          endif
+        -%}
+        <details
+          class="group/f border-b border-[#C0D7ED]/60"
+          data-filter-id="{{ filter.param_name | escape }}"
+          {% if is_open %}
+            open
+          {% endif %}
+        >
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-3 font-nunito text-[14px] leading-tight text-dark-blue/80 transition hover:text-main-blue md:text-[15px] [&::-webkit-details-marker]:hidden">
+            <span>{{ filter.label | escape }}</span>
+            <span class="text-main-blue transition-transform duration-200 group-open/f:rotate-180">{{ chevron }}</span>
+          </summary>
+
+          <div class="px-3 pb-4">
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                {%- liquid
+                  assign min_input = ''
+                  assign max_input = ''
+                  if filter.min_value.value != null
+                    assign min_input = filter.min_value.value | divided_by: 100
+                  endif
+                  if filter.max_value.value != null
+                    assign max_input = filter.max_value.value | divided_by: 100
+                  endif
+                  assign range_max = filter.range_max | divided_by: 100.0 | ceil
+                -%}
+                <div class="flex items-center gap-2.5 font-nunito text-[14px] text-dark-blue/80">
+                  <label for="mp-catalog-price-min">{{ 'general.custom.price_from' | t }}</label>
+                  <input
+                    id="mp-catalog-price-min"
+                    class="{{ price_input_class }}"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="{{ range_max }}"
+                    name="{{ filter.min_value.param_name }}"
+                    value="{{ min_input }}"
+                    placeholder="0"
+                    data-catalog-price
+                  >
+                  <label for="mp-catalog-price-max">{{ 'general.custom.price_to' | t }}</label>
+                  <input
+                    id="mp-catalog-price-max"
+                    class="{{ price_input_class }}"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    max="{{ range_max }}"
+                    name="{{ filter.max_value.param_name }}"
+                    value="{{ max_input }}"
+                    placeholder="{{ range_max }}"
+                    data-catalog-price
+                  >
+                  <span aria-hidden="true">₴</span>
+                </div>
+
+              {%- else -%}
+                <ul class="flex flex-col gap-2.5">
+                  {%- for value in filter.values -%}
+                    {%- liquid
+                      assign is_disabled = false
+                      if value.count == 0 and value.active == false
+                        assign is_disabled = true
+                      endif
+                    -%}
+                    <li>
+                      <label class="flex items-center gap-3 font-nunito text-[14px] leading-tight text-dark-blue{% if is_disabled %} pointer-events-none opacity-40{% else %} cursor-pointer{% endif %}">
+                        <span class="relative flex h-4.5 w-4.5 shrink-0">
+                          <input
+                            class="peer h-4.5 w-4.5 cursor-pointer appearance-none rounded-[5px] border border-[#C0D7ED] bg-white transition checked:border-main-blue checked:bg-main-blue focus-visible:ring-2 focus-visible:ring-main-blue/30"
+                            type="checkbox"
+                            name="{{ value.param_name }}"
+                            value="{{ value.value }}"
+                            {% if value.active %}
+                              checked
+                            {% endif %}
+                            {% if is_disabled %}
+                              disabled
+                            {% endif %}
+                          >
+                          <svg class="pointer-events-none absolute inset-0 m-auto hidden h-2.5 w-2.5 text-white peer-checked:block" viewBox="0 0 10 8" fill="none" aria-hidden="true"><path d="m1 4 2.5 2.5L9 1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </span>
+                        <span class="flex-1">{{ value.label | escape }}</span>
+                        <span class="text-[12px] text-dark-blue/50">{{ value.count }}</span>
+                      </label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+
+    {%- if active_count > 0 -%}
+      <a
+        href="{{ collection.url }}?sort_by={{ sort_by }}"
+        class="mt-5 flex h-12 w-full items-center justify-center rounded-2xl border border-[#C0D7ED] font-nunito text-[14px] text-main-blue underline underline-offset-2 transition hover:border-main-blue"
+        data-catalog-link
+      >
+        {{ 'general.custom.reset_filters' | t }}
+      </a>
+    {%- endif -%}
+  </div>
+
+  {%- comment -%} ===== Part 2: mobile drawer footer ===== {%- endcomment -%}
+  <div class="border-t border-[#C0D7ED]/60 p-4 md:hidden" data-catalog-drawer-footer>
+    <button
+      type="button"
+      class="flex h-12 w-full cursor-pointer items-center justify-center rounded-[14px] bg-main-blue font-nunito text-[14px] font-semibold text-white"
+      data-catalog-close
+    >
+      {{ 'general.custom.show_results' | t }} {{ products_count }} {{ products_word }}
+    </button>
+  </div>
+
+  {%- comment -%} ===== Part 3: toolbar + grid ===== {%- endcomment -%}
+  <div class="min-w-0" data-catalog-main>
+    {%- comment -%} Desktop toolbar {%- endcomment -%}
+    <div class="hidden h-12 items-center justify-between gap-4 md:flex">
+      <p class="font-nunito text-[14px] text-main-blue">
+        {{ 'general.custom.found' | t }}
+        <span class="ml-2 font-bold">{{ products_count }} {{ products_word }}</span>
+      </p>
+
+      <div class="relative" data-catalog-sort-root>
+        <button
+          type="button"
+          class="group/s flex cursor-pointer items-center gap-3 py-2 pl-2 font-nunito text-[14px] text-main-blue"
+          data-catalog-sort-toggle
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-label="{{ 'general.custom.sort' | t | escape }}"
+        >
+          {{ current_sort_name | escape }}
+          <span class="transition-transform duration-200 group-aria-expanded/s:rotate-180">{{ chevron }}</span>
+        </button>
+        <ul
+          class="invisible absolute top-full right-0 z-30 mt-2 min-w-52 origin-top-right scale-95 overflow-hidden rounded-2xl bg-white py-2 text-right opacity-0 shadow-[0_12px_32px_rgba(0,65,114,0.16)] ring-1 ring-[#C0D7ED]/60 transition duration-150"
+          role="listbox"
+          data-catalog-sort-menu
+        >
+          {{ sort_menu_items }}
+        </ul>
+      </div>
+    </div>
+
+    {%- comment -%} Mobile toolbar. The sort menu sits outside the scroll row so it is not clipped. {%- endcomment -%}
+    <div class="relative md:hidden" data-catalog-sort-root>
+      <div class="-mx-4 flex items-center gap-2 overflow-x-auto px-4 pb-1 [&::-webkit-scrollbar]:hidden" style="scrollbar-width: none;">
+        {%- if collection.filters.size > 0 -%}
+          <button
+            type="button"
+            class="relative flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-2xl bg-[#EAF3FB] px-4 text-main-blue"
+            data-catalog-open
+            aria-label="{{ 'general.custom.filters' | t | escape }}"
+          >
+            {{ filter_icon }}
+            {%- if active_count > 0 -%}
+              <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#E3262C] px-1 font-nunito text-[12px] leading-none font-bold text-white">
+                {{- active_count -}}
+              </span>
+            {%- endif -%}
+          </button>
+        {%- endif -%}
+
+        <button
+          type="button"
+          class="flex h-11 w-12 shrink-0 cursor-pointer items-center justify-center rounded-2xl bg-[#EAF3FB] text-main-blue aria-expanded:bg-main-blue aria-expanded:text-white"
+          data-catalog-sort-toggle
+          aria-haspopup="listbox"
+          aria-expanded="false"
+          aria-label="{{ 'general.custom.sort' | t | escape }}: {{ current_sort_name | escape }}"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M6 3v14M6 3 3 6M6 3l3 3M14 17V3M14 17l-3-3M14 17l3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+
+        {%- comment -%} Quick toggles: "in stock" + boolean filters {%- endcomment -%}
+        {%- for filter in collection.filters -%}
+          {%- liquid
+            assign quick_value = null
+            assign quick_label = ''
+            if filter.param_name == 'filter.v.availability'
+              for value in filter.values
+                if value.value == '1'
+                  assign quick_value = value
+                  assign quick_label = 'general.custom.in_stock' | t
+                endif
+              endfor
+            elsif filter.type == 'boolean'
+              for value in filter.values
+                if value.value == 'true' or value.value == '1'
+                  assign quick_value = value
+                  assign quick_label = filter.label
+                endif
+              endfor
+            endif
+          -%}
+          {%- if quick_value -%}
+            <a
+              href="{% if quick_value.active %}{{ quick_value.url_to_remove }}{% else %}{{ quick_value.url_to_add }}{% endif %}"
+              class="flex h-11 shrink-0 items-center gap-2 rounded-2xl px-4 font-nunito text-[14px] whitespace-nowrap {% if quick_value.active %}bg-main-blue text-white{% else %}bg-[#EAF3FB]/60 text-main-blue{% endif %}"
+              data-catalog-link
+              aria-pressed="{{ quick_value.active }}"
+            >
+              <span class="flex h-4.5 w-4.5 items-center justify-center rounded-full border {% if quick_value.active %}border-white{% else %}border-main-blue{% endif %}">
+                {%- if quick_value.active -%}<span class="h-2 w-2 rounded-full bg-white"></span>{%- endif -%}
+              </span>
+              {{ quick_label | escape }}
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <ul
+        class="invisible absolute top-full left-0 z-30 mt-2 min-w-52 origin-top-left scale-95 overflow-hidden rounded-2xl bg-white py-2 text-left opacity-0 shadow-[0_12px_32px_rgba(0,65,114,0.16)] ring-1 ring-[#C0D7ED]/60 transition duration-150"
+        role="listbox"
+        data-catalog-sort-menu
+      >
+        {{ sort_menu_items }}
+      </ul>
+    </div>
+
+    {%- comment -%} Product grid {%- endcomment -%}
+    {%- if collection.products.size > 0 -%}
+      <div
+        class="grid grid-cols-2 gap-x-4 gap-y-10 pt-6 transition-opacity duration-200 md:gap-x-6 md:gap-y-14 md:pt-8 lg:grid-cols-3 lg:gap-x-7"
+        data-catalog-grid
+      >
+        {%- for product in collection.products -%}
+          {% render 'mp-catalog-product-card', product: product %}
+        {%- endfor -%}
+      </div>
+
+      <div class="flex justify-center pt-10 md:pt-14" data-catalog-more-wrap>
+        {%- if paginate.next -%}
+          <a
+            href="{{ paginate.next.url }}"
+            class="flex h-12 min-w-60 items-center justify-center rounded-[14px] border border-main-blue px-6 font-nunito text-[14px] font-semibold text-main-blue transition hover:bg-main-blue hover:text-white"
+            data-catalog-more
+          >
+            {{ 'general.custom.load_more' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="flex flex-col items-start gap-4 pt-10" data-catalog-grid>
+        <p class="font-montserrat-bold text-[18px] font-bold text-dark-blue">
+          {{ 'general.custom.product_not_found' | t }}
+        </p>
+        {%- if active_count > 0 -%}
+          <a
+            href="{{ collection.url }}?sort_by={{ sort_by }}"
+            class="font-nunito text-[14px] text-main-blue underline underline-offset-2"
+            data-catalog-link
+          >
+            {{ 'general.custom.reset_filters' | t }}
+          </a>
+        {%- endif -%}
+      </div>
+      <div data-catalog-more-wrap></div>
+    {%- endif -%}
+  </div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "MP Catalog Results",
+  "settings": []
+}
+{% endschema %}

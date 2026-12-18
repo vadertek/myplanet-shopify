@@ -64,7 +64,22 @@
       "to_cart": "До кошика",
       "total": "Разом",
       "read_more": "Читати більше",
-      "result": "Результати"
+      "result": "Результати",
+      "filters": "Фільтри",
+      "found": "Знайдено:",
+      "products_one": "товар",
+      "products_few": "товари",
+      "products_many": "товарів",
+      "reset_filters": "Скасувати всі фільтри",
+      "price_from": "Від",
+      "price_to": "До",
+      "price_up_to": "до",
+      "show_results": "Показати",
+      "load_more": "Показати ще",
+      "in_stock": "В наявності",
+      "sort": "Сортування",
+      "close": "Закрити",
+      "remove_filter": "Прибрати фільтр"
     },
     "type": {
       "for_dogs": "Для собак",

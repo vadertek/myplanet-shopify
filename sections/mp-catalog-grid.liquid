@@ -1,0 +1,483 @@
+{%- comment -%}
+  All products page (page template page.all-products).
+  A page has no native filters or sorting, so this section renders the layout
+  (filter drawer, promo cards, skeleton) and loads filters + products from the chosen
+  collection via the Section Rendering API (sections/mp-catalog-results.liquid).
+  The browser URL stays on the page: /pages/...?filter.v...=...&sort_by=...
+{%- endcomment -%}
+{%- liquid
+  if section.settings.collection != blank
+    assign source_url = section.settings.collection.url
+  else
+    assign source_url = routes.all_products_collection_url
+  endif
+
+  assign close_icon = '<svg class="h-2.5 w-2.5" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="m1 1 8 8M9 1 1 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>'
+  assign filter_icon = '<svg class="h-5 w-5" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M2.5 5h7M13.5 5h4M2.5 10h3M9.5 10h8M2.5 15h9M15.5 15h2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="11.5" cy="5" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="7.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="13.5" cy="15" r="2" stroke="currentColor" stroke-width="1.4"/></svg>'
+  assign chevron = '<svg class="h-3 w-3 shrink-0" viewBox="0 0 12 8" fill="none" aria-hidden="true"><path d="M1 1.5 6 6.5l5-5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+-%}
+
+<section
+  id="mp-catalog-{{ section.id }}"
+  class="bg-white px-4 pt-5 pb-12 md:px-8 md:pt-10 md:pb-20"
+  data-source="{{ source_url }}"
+>
+  <div class="mx-auto max-w-340 md:grid md:grid-cols-[240px_minmax(0,1fr)] md:items-start md:gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-11">
+    {%- comment -%} ===== Sidebar ===== {%- endcomment -%}
+    <aside class="md:flex md:flex-col md:gap-8">
+      <form
+        action="{{ source_url }}"
+        method="get"
+        class="invisible fixed inset-0 z-90 flex -translate-x-full flex-col bg-white transition duration-300 ease-out md:visible md:static md:z-auto md:translate-x-0 md:bg-transparent md:transition-none"
+        data-catalog-drawer
+        aria-label="{{ 'general.custom.filters' | t | escape }}"
+      >
+        {%- comment -%} Mobile drawer header {%- endcomment -%}
+        <div class="flex items-center justify-between border-b border-[#C0D7ED]/60 px-4 py-4 md:hidden">
+          <span class="flex items-center gap-3 font-montserrat-bold text-[16px] font-bold text-dark-blue">
+            {{ filter_icon }}
+            {{ 'general.custom.filters' | t }}
+          </span>
+          <button
+            type="button"
+            class="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-[#EAF3FB] text-dark-blue"
+            data-catalog-close
+            aria-label="{{ 'general.custom.close' | t | escape }}"
+          >
+            {{ close_icon }}
+          </button>
+        </div>
+
+        {%- comment -%} Desktop "Filters" pill: collapses the filter list {%- endcomment -%}
+        <button
+          type="button"
+          class="group/t hidden h-12 w-full cursor-pointer items-center gap-4 rounded-2xl bg-[#EAF3FB] px-4 text-left font-montserrat-bold text-[14px] font-bold text-dark-blue transition hover:bg-[#DCEBF7] md:flex"
+          data-catalog-collapse
+          aria-expanded="true"
+          aria-controls="mp-catalog-filters-{{ section.id }}"
+        >
+          {{ filter_icon }}
+          <span class="flex-1">{{ 'general.custom.filters' | t }}</span>
+          <span class="text-main-blue transition-transform duration-300 group-aria-expanded/t:rotate-180">{{ chevron }}</span>
+        </button>
+
+        {%- comment -%} display:contents on mobile; on desktop it animates the collapse. {%- endcomment -%}
+        <div
+          id="mp-catalog-filters-{{ section.id }}"
+          class="contents md:grid md:grid-rows-[1fr] md:opacity-100 md:transition-[grid-template-rows,opacity] md:duration-300 md:ease-in-out"
+          data-catalog-collapsible
+        >
+          <div class="min-h-0 flex-1 px-4 md:px-0" data-catalog-filters>
+            <div class="flex flex-col gap-4 pt-5" aria-hidden="true">
+              {%- for i in (1..6) -%}
+                <div class="h-5 animate-pulse rounded-lg bg-[#EAF3FB]"></div>
+              {%- endfor -%}
+            </div>
+          </div>
+        </div>
+
+        <div class="md:hidden" data-catalog-drawer-footer></div>
+      </form>
+
+      {%- comment -%} Promo cards (desktop) {%- endcomment -%}
+      {%- if section.blocks.size > 0 -%}
+        <div class="hidden flex-col gap-3 bg-[#F2F7FB] p-3 md:flex">
+          {%- if section.settings.promo_heading != blank -%}
+            <p class="px-1 pt-3 pb-1 font-montserrat-bold text-[13px] leading-tight font-bold text-main-blue uppercase">
+              {{ section.settings.promo_heading }}
+            </p>
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign promo_src = blank
+              if block.settings.image != blank
+                assign promo_src = block.settings.image | image_url: width: 600
+              elsif block.settings.default_image != 'none'
+                assign promo_src = 'catalog-promo-' | append: block.settings.default_image | append: '.webp' | asset_url
+              endif
+            -%}
+            <div
+              class="relative isolate flex aspect-2/3 flex-col justify-between overflow-hidden rounded-2xl p-3 pt-5"
+              style="background-color: {{ block.settings.background_color }};"
+              {{ block.shopify_attributes }}
+            >
+              {%- if promo_src != blank -%}
+                <img class="absolute inset-0 -z-10 h-full w-full object-cover" src="{{ promo_src }}" alt="" loading="lazy">
+              {%- endif -%}
+              <h3
+                class="px-1 font-montserrat-bold text-[28px] leading-none font-bold"
+                style="color: {{ block.settings.title_color }};"
+              >
+                {{ block.settings.title | newline_to_br }}
+              </h3>
+              {%- if block.settings.button_text != blank -%}
+                <a
+                  href="{{ block.settings.link | default: '#' }}"
+                  class="flex h-11 w-full items-center justify-center rounded-xl bg-[#0E8A3C] px-3 font-nunito text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:opacity-90 hover:shadow-[0_14px_28px_rgba(0,0,0,0.12)]"
+                >
+                  {{ block.settings.button_text | escape }}
+                </a>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </aside>
+
+    {%- comment -%} ===== Results (loaded from the collection) ===== {%- endcomment -%}
+    <div class="min-w-0" data-catalog-main>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-10 pt-6 md:gap-x-6 md:pt-20 lg:grid-cols-3 lg:gap-x-7" aria-hidden="true">
+        {%- for i in (1..6) -%}
+          <div class="flex flex-col gap-4">
+            <div class="aspect-square animate-pulse rounded-2xl bg-[#EAF3FB]/70"></div>
+            <div class="h-4 w-3/4 animate-pulse rounded bg-[#EAF3FB]"></div>
+            <div class="h-10 animate-pulse rounded-xl bg-[#EAF3FB]/70 md:h-12"></div>
+          </div>
+        {%- endfor -%}
+      </div>
+      <noscript>
+        <a class="font-nunito text-main-blue underline" href="{{ source_url }}">{{ 'general.custom.all_products' | t }}</a>
+      </noscript>
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const ROOT_ID = {{ 'mp-catalog-' | append: section.id | json }};
+    const RESULTS_SECTION = 'mp-catalog-results';
+    const DRAWER_OPEN = ['visible', 'translate-x-0'];
+    const DRAWER_CLOSED = ['invisible', '-translate-x-full'];
+    const MENU_OPEN = ['visible', 'opacity-100', 'scale-100'];
+    const MENU_CLOSED = ['invisible', 'opacity-0', 'scale-95'];
+    const COLLAPSED = ['md:grid-rows-[0fr]', 'md:opacity-0'];
+    const EXPANDED = ['md:grid-rows-[1fr]', 'md:opacity-100'];
+    // Parts of the results section swapped into the page.
+    const PARTS = ['[data-catalog-filters]', '[data-catalog-drawer-footer]', '[data-catalog-main]'];
+
+    function swap(el, add, remove) {
+      remove.forEach((c) => el.classList.remove(c));
+      add.forEach((c) => el.classList.add(c));
+    }
+
+    function init() {
+      const root = document.getElementById(ROOT_ID);
+      if (!root || root.catalogReady) return;
+      root.catalogReady = true;
+
+      const source = root.dataset.source;
+      const form = root.querySelector('[data-catalog-drawer]');
+      const collapsible = root.querySelector('[data-catalog-collapsible]');
+      let controller = null;
+      let priceTimer = null;
+
+      // Query string ("?a=1&b=2" or "") of any URL, collection or page.
+      function queryOf(url) {
+        return new URL(url, window.location.origin).search;
+      }
+
+      function resultsUrl(query) {
+        const url = new URL(source + query, window.location.origin);
+        url.searchParams.delete('section_id');
+        url.searchParams.set('section_id', RESULTS_SECTION);
+        return url.toString();
+      }
+
+      function formQuery() {
+        const params = new URLSearchParams();
+        new FormData(form).forEach((value, key) => {
+          if (String(value).trim() !== '') params.append(key, value);
+        });
+        const query = params.toString();
+        return query ? '?' + query : '';
+      }
+
+      async function fetchResults(query, signal) {
+        const response = await fetch(resultsUrl(query), { signal });
+        if (!response.ok) throw new Error(response.status);
+        return new DOMParser().parseFromString(await response.text(), 'text/html');
+      }
+
+      function setDrawer(open) {
+        swap(form, open ? DRAWER_OPEN : DRAWER_CLOSED, open ? DRAWER_CLOSED : DRAWER_OPEN);
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+      }
+
+      function closeMenus(except) {
+        root.querySelectorAll('[data-catalog-sort-root]').forEach((menuRoot) => {
+          if (menuRoot === except) return;
+          const toggle = menuRoot.querySelector('[data-catalog-sort-toggle]');
+          const menu = menuRoot.querySelector('[data-catalog-sort-menu]');
+          if (!toggle || !menu || toggle.getAttribute('aria-expanded') !== 'true') return;
+          toggle.setAttribute('aria-expanded', 'false');
+          swap(menu, MENU_CLOSED, MENU_OPEN);
+        });
+      }
+
+      function toggleMenu(menuRoot) {
+        const toggle = menuRoot.querySelector('[data-catalog-sort-toggle]');
+        const menu = menuRoot.querySelector('[data-catalog-sort-menu]');
+        const open = toggle.getAttribute('aria-expanded') !== 'true';
+        closeMenus(menuRoot);
+        toggle.setAttribute('aria-expanded', String(open));
+        swap(menu, open ? MENU_OPEN : MENU_CLOSED, open ? MENU_CLOSED : MENU_OPEN);
+        if (open) {
+          const selected = menu.querySelector('[aria-selected="true"]') || menu.querySelector('button');
+          if (selected) selected.focus({ preventScroll: true });
+        }
+      }
+
+      async function render(query, push) {
+        if (controller) controller.abort();
+        controller = new AbortController();
+
+        const grid = root.querySelector('[data-catalog-grid]');
+        if (grid) grid.style.opacity = '0.4';
+
+        try {
+          const doc = await fetchResults(query, controller.signal);
+
+          // Keep accordion state and the focused price field across the swap.
+          const openState = {};
+          root.querySelectorAll('details[data-filter-id]').forEach((d) => {
+            openState[d.dataset.filterId] = d.open;
+          });
+          const active = document.activeElement;
+          const focusedName = active && root.contains(active) && active.matches('[data-catalog-price]') ? active.name : null;
+
+          PARTS.forEach((selector) => {
+            const current = root.querySelector(selector);
+            const next = doc.querySelector(selector);
+            if (current && next) current.replaceWith(next);
+          });
+
+          root.querySelectorAll('details[data-filter-id]').forEach((d) => {
+            if (d.dataset.filterId in openState) d.open = openState[d.dataset.filterId];
+          });
+          if (focusedName) {
+            const el = root.querySelector('[data-catalog-price][name="' + CSS.escape(focusedName) + '"]');
+            if (el) {
+              el.focus();
+              try { el.setSelectionRange(el.value.length, el.value.length); } catch (e) {}
+            }
+          }
+
+          if (push) history.pushState({ catalog: true }, '', window.location.pathname + query);
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+          if (grid) grid.style.opacity = '';
+          console.error('[mp-catalog]', error);
+        }
+      }
+
+      async function loadMore(link) {
+        if (link.dataset.loading) return;
+        link.dataset.loading = 'true';
+        link.style.opacity = '0.5';
+
+        try {
+          const doc = await fetchResults(queryOf(link.getAttribute('href')));
+          const grid = root.querySelector('[data-catalog-grid]');
+          const nextGrid = doc.querySelector('[data-catalog-grid]');
+          const wrap = root.querySelector('[data-catalog-more-wrap]');
+          const nextWrap = doc.querySelector('[data-catalog-more-wrap]');
+          if (grid && nextGrid) grid.append(...nextGrid.children);
+          if (wrap && nextWrap) wrap.replaceWith(nextWrap);
+        } catch (error) {
+          delete link.dataset.loading;
+          link.style.opacity = '';
+          console.error('[mp-catalog]', error);
+        }
+      }
+
+      root.addEventListener('change', (event) => {
+        if (!form.contains(event.target)) return;
+        clearTimeout(priceTimer);
+        render(formQuery(), true);
+      });
+
+      root.addEventListener('input', (event) => {
+        if (!event.target.matches('[data-catalog-price]')) return;
+        clearTimeout(priceTimer);
+        priceTimer = setTimeout(() => render(formQuery(), true), 900);
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        clearTimeout(priceTimer);
+        render(formQuery(), true);
+      });
+
+      root.addEventListener('click', (event) => {
+        const target = event.target;
+
+        const sortToggle = target.closest('[data-catalog-sort-toggle]');
+        if (sortToggle) {
+          toggleMenu(sortToggle.closest('[data-catalog-sort-root]'));
+          return;
+        }
+
+        const sortOption = target.closest('[data-catalog-sort-option]');
+        if (sortOption) {
+          closeMenus();
+          const input = root.querySelector('[data-catalog-sort-input]');
+          if (input) input.value = sortOption.dataset.catalogSortOption;
+          render(formQuery(), true);
+          return;
+        }
+
+        const link = target.closest('[data-catalog-link]');
+        if (link) {
+          event.preventDefault();
+          render(queryOf(link.getAttribute('href')), true);
+          return;
+        }
+
+        const more = target.closest('[data-catalog-more]');
+        if (more) {
+          event.preventDefault();
+          loadMore(more);
+          return;
+        }
+
+        if (target.closest('[data-catalog-collapse]')) {
+          const button = target.closest('[data-catalog-collapse]');
+          const expanded = button.getAttribute('aria-expanded') !== 'true';
+          button.setAttribute('aria-expanded', String(expanded));
+          swap(collapsible, expanded ? EXPANDED : COLLAPSED, expanded ? COLLAPSED : EXPANDED);
+          collapsible.inert = !expanded;
+          return;
+        }
+
+        if (target.closest('[data-catalog-open]')) setDrawer(true);
+        else if (target.closest('[data-catalog-close]')) setDrawer(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!event.target.closest('[data-catalog-sort-root]')) closeMenus();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape') return;
+        closeMenus();
+        if (form.classList.contains('visible')) setDrawer(false);
+      });
+
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (event) => {
+        if (event.matches) setDrawer(false);
+      });
+
+      window.addEventListener('popstate', () => render(window.location.search, false));
+
+      render(window.location.search, false);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+
+    document.addEventListener('shopify:section:load', (event) => {
+      if (event.target && event.target.querySelector('#' + ROOT_ID)) init();
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "MP Catalog Grid",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Products source",
+      "info": "Filters and products come from this collection. Leave empty for all products (/collections/all). Filters are configured in the Search & Discovery app."
+    },
+    {
+      "type": "text",
+      "id": "promo_heading",
+      "label": "Promo heading",
+      "default": "Обирайте готові рішення"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Promo card",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "title",
+          "label": "Title",
+          "default": "Набори\nMy Planet"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Vertical image, approx. 2:3. Keep the top area free for the title."
+        },
+        {
+          "type": "select",
+          "id": "default_image",
+          "label": "Default image (if no image selected)",
+          "options": [
+            { "value": "mp", "label": "My Planet" },
+            { "value": "bp", "label": "Baby Planet" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "mp"
+        },
+        {
+          "type": "text",
+          "id": "button_text",
+          "label": "Button text",
+          "default": "Обрати набір"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Button link"
+        },
+        {
+          "type": "color",
+          "id": "background_color",
+          "label": "Background color",
+          "default": "#EEF1F3"
+        },
+        {
+          "type": "color",
+          "id": "title_color",
+          "label": "Title color",
+          "default": "#004172"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "MP Catalog Grid",
+      "blocks": [
+        {
+          "type": "promo_card",
+          "settings": {
+            "title": "Набори\nMy Planet",
+            "title_color": "#004172"
+          }
+        },
+        {
+          "type": "promo_card",
+          "settings": {
+            "title": "Набори\nBaby Planet",
+            "default_image": "bp",
+            "title_color": "#00A6B2"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
