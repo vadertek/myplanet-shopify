@@ -1,0 +1,107 @@
+{%- comment -%}
+  All products page hero: light background image with blue text on the left.
+  Desktop: image is the background, text sits on top of it.
+  Mobile: text first, image below.
+{%- endcomment -%}
+{%- liquid
+  assign title = section.settings.title | default: page.title
+  assign description = section.settings.description
+  if description == blank
+    assign description = page.content | strip_html
+  endif
+-%}
+
+<div class="hidden md:block">
+  {% render 'mp-breadcrumb' %}
+</div>
+
+<section class="relative mt-0 overflow-hidden bg-[#EEF1F3] md:mt-5" style="--hero-title: {{ section.settings.title_color }}; --hero-text: {{ section.settings.text_color }};">
+  {%- liquid
+    if section.settings.image != blank
+      assign desktop_src = section.settings.image | image_url: width: 2400
+    else
+      assign desktop_src = 'catalog-hero.webp' | asset_url
+    endif
+    if section.settings.image_mobile != blank
+      assign mobile_src = section.settings.image_mobile | image_url: width: 900
+    else
+      assign mobile_src = 'catalog-hero-mob.webp' | asset_url
+    endif
+  -%}
+  <img
+    class="absolute inset-0 hidden h-full w-full object-cover object-right md:block"
+    src="{{ desktop_src }}"
+    alt=""
+    loading="eager"
+    fetchpriority="high"
+  >
+
+  <div class="relative mx-auto flex max-w-360 flex-col px-4 pt-6 md:min-h-100 md:justify-center md:px-8 md:py-16 2xl:min-h-110">
+    <div class="flex max-w-170 flex-col gap-4 md:gap-6">
+      <h1 class="font-montserrat-bold text-[40px] leading-[1.05] font-bold text-(--hero-title) md:text-[56px] lg:text-[64px]">
+        {{ title }}
+      </h1>
+      {%- if description != blank -%}
+        <p class="font-montserrat-med text-[16px] leading-[1.45] text-(--hero-text) md:max-w-160 md:text-[16px]">
+          {{ description }}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <img class="relative mt-6 w-full object-cover md:hidden" src="{{ mobile_src }}" alt="" loading="eager">
+</section>
+
+{% schema %}
+{
+  "name": "MP Catalog Hero",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Desktop image",
+      "info": "Products should be on the right side, text is placed on the left."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Mobile image",
+      "info": "Shown below the text."
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Чистота, що працює щодня",
+      "info": "Leave empty to use the page title."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Від прання та миття посуду до догляду за кухнею, ванною кімнатою й усім домом — My Planet пропонує широкий асортимент засобів для ефективного та безпечного прибирання.",
+      "info": "Leave empty to use the page content."
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "label": "Title color",
+      "default": "#1F6096"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#004172"
+    }
+  ]
+}
+{% endschema %}

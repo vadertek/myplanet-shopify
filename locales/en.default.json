@@ -64,7 +64,22 @@
         "to_cart": "To cart",
         "total": "Total",
         "read_more": "Read More",
-        "result": "Result"
+        "result": "Result",
+        "filters": "Filters",
+        "found": "Found:",
+        "products_one": "product",
+        "products_few": "products",
+        "products_many": "products",
+        "reset_filters": "Clear all filters",
+        "price_from": "From",
+        "price_to": "To",
+        "price_up_to": "up to",
+        "show_results": "Show",
+        "load_more": "Load more",
+        "in_stock": "In stock",
+        "sort": "Sort",
+        "close": "Close",
+        "remove_filter": "Remove filter"
     },
     "password_page": {
       "login_form_heading": "Enter store using password:",
