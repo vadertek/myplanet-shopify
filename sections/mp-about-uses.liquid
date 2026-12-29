@@ -29,7 +29,11 @@
 
             {%- if block.settings.text != blank -%}
               <h3 class="mt-3 font-montserrat-bold text-[14px] leading-none font-bold text-[#325037] md:text-[18px]">
-                {{ block.settings.text | escape }}
+                {%- if block.settings.link != blank -%}
+                  <a class="hover:underline" href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+                {%- else -%}
+                  {{ block.settings.text | escape }}
+                {%- endif -%}
               </h3>
             {%- endif -%}
           </article>
@@ -71,6 +75,11 @@
           "id": "text",
           "label": "Text",
           "default": "Універсальні засоби"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Text link"
         }
       ]
     }
