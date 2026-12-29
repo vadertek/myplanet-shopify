@@ -16,10 +16,10 @@
         "slide_1": {
           "type": "slide",
           "settings": {
-            "title": "Black Friday",
+            "title": "My Planet",
             "description": "Безпечні та ефективні засоби для чистоти поверхонь, посуду, фруктів і овочів — для комфортного та здорового простору щодня.",
             "button_text": "Дізнатися більше",
-            "button_link": "shopify://collections",
+            "button_link": "shopify://collections/frontpage",
             "bg_color": "#ffffff",
             "text_color": "#000000",
             "button_bg": "#000000",
@@ -32,7 +32,7 @@
             "title": "Baby Planet",
             "description": "Безпечні та ефективні засоби для чистоти поверхонь, посуду, фруктів і овочів — для комфортного та здорового простору щодня.",
             "button_text": "Дізнатися більше",
-            "button_link": "shopify://collections",
+            "button_link": "shopify://collections/test-2",
             "bg_color": "#ffffff",
             "text_color": "#000000",
             "button_bg": "#000000",
@@ -127,7 +127,7 @@
       ],
       "settings": {
         "title": "Зараз обирають",
-        "products_to_show": 8
+        "products_to_show": 12
       }
     },
     "mp-home-baby": {
@@ -328,10 +328,10 @@
         "subtitle": "Ніжна дитяча шкіра з почервонінням та подразненням.",
         "button_text": "Замовити зараз",
         "button_link": "",
-        "text_color": "#9A4A1F",
-        "stars_color": "#E8A317",
-        "button_color": "#3FA11F",
-        "mobile_bg": "#F7F4EE"
+        "text_color": "#9a4a1f",
+        "stars_color": "#e8a317",
+        "button_color": "#3fa11f",
+        "mobile_bg": "#f7f4ee"
       }
     },
     "mp_before_after_8V384E": {
@@ -350,10 +350,10 @@
         "subtitle": "Ніжна дитяча шкіра з почервонінням та подразненням.",
         "button_text": "Замовити зараз",
         "button_link": "",
-        "text_color": "#9A4A1F",
-        "stars_color": "#E8A317",
-        "button_color": "#3FA11F",
-        "mobile_bg": "#F7F4EE"
+        "text_color": "#9a4a1f",
+        "stars_color": "#e8a317",
+        "button_color": "#3fa11f",
+        "mobile_bg": "#f7f4ee"
       }
     },
     "mp-home-treasures": {
