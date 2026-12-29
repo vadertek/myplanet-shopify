@@ -60,12 +60,14 @@
         "store_xKYxrJ",
         "store_UAibmp"
       ],
+      "disabled": true,
       "settings": {
         "title": "Де придбати?"
       }
     },
     "mp-where-map": {
       "type": "mp-where-map",
+      "disabled": true,
       "settings": {
         "map_url": "https://www.google.com/maps/d/embed?mid=1CoIdR-d7T6hYHPgCi7y0LUYy66ZWk2w&ehbc=2E312F"
       }
@@ -132,7 +134,9 @@
     "mp-home-community": {
       "type": "mp-home-community",
       "settings": {
-        "title": "Життя між прибираннями — в <strong>Instagram</strong>"
+        "title": "Життя між прибираннями — в <strong>Instagram</strong>",
+        "button_text": "Підписатися",
+        "button_link": ""
       }
     }
   },
