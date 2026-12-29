@@ -281,6 +281,7 @@
     },
     "mp-home-bottle": {
       "type": "mp-home-bottle",
+      "disabled": true,
       "settings": {
         "hero_tag": "4.9/5 · 12 000+ покупців",
         "hero_title": "ПРОДУКТ 2026 РОКУ!",
@@ -293,6 +294,7 @@
     },
     "mp_before_after_wHGX3B": {
       "type": "mp-before-after",
+      "disabled": true,
       "name": "MP Before / After",
       "settings": {
         "before_image": "shopify://shop_images/after.png",
@@ -322,13 +324,13 @@
         "before_image_mobile": "shopify://shop_images/after_887714c9-4529-4a7a-a8dd-e283ada64125.png",
         "after_image_mobile": "shopify://shop_images/before_ab5e2505-6ddc-4d42-a3bd-2f727521f4a9.png",
         "start_position": 60,
-        "after_label": "After",
-        "before_label": "Before",
-        "rating": "4.9/5 • 12 000+ покупців",
+        "after_label": "Після",
+        "before_label": "До",
+        "rating": "4.9/5 • 800+ покупців",
         "title": "ТУРБОТА ВІД  ПЕРШОГО ДОТИКУ",
-        "subtitle": "Ніжна дитяча шкіра з почервонінням та подразненням.",
+        "subtitle": "Засоби для прання для найменших, які не подразнюють ніжну дитячу шкіру.",
         "button_text": "Замовити зараз",
-        "button_link": "",
+        "button_link": "shopify://collections/for-the-little",
         "text_color": "#9a4a1f",
         "stars_color": "#e8a317",
         "button_color": "#3fa11f",
