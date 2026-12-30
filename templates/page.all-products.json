@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "theme.mp",
   "sections": {
@@ -18,10 +27,10 @@
           "type": "promo_card",
           "settings": {
             "title": "Набори\nMy Planet",
-            "button_text": "Обрати набір",
-            "link": "",
             "default_image": "mp",
-            "background_color": "#EEF1F3",
+            "button_text": "Обрати набір",
+            "link": "shopify://collections/my-planet-sets",
+            "background_color": "#eef1f3",
             "title_color": "#004172"
           }
         },
@@ -29,11 +38,11 @@
           "type": "promo_card",
           "settings": {
             "title": "Набори\nBaby Planet",
-            "button_text": "Обрати набір",
-            "link": "",
             "default_image": "bp",
-            "background_color": "#EEF1F3",
-            "title_color": "#00A6B2"
+            "button_text": "Обрати набір",
+            "link": "shopify://collections/sets",
+            "background_color": "#eef1f3",
+            "title_color": "#00a6b2"
           }
         }
       },
