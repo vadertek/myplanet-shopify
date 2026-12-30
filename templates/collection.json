@@ -15,108 +15,72 @@
       "settings": {
         "hero_tag": "MyPlanet",
         "hero_title": "Турбота починається на кухні",
-        "hero_description": "Безпечні та ефективні засоби для чистоти поверхонь, посуду, фруктів і овочів — для комфортного та здорового простору щодня."
+        "hero_description": "Безпечні та ефективні засоби для чистоти поверхонь, посуду, фруктів і овочів — для комфортного та здорового простору щодня.",
+        "button_text": "Про My Planet",
+        "button_link": ""
       }
     },
     "mp-collection-grid": {
       "type": "mp-collection-grid",
       "blocks": {
-        "product_tag_then7t": {
-          "type": "product_tag",
+        "collection_Uptw7E": {
+          "type": "collection",
           "settings": {
-            "title": "Всі",
-            "products": [
-              "my-planet-white-fusion-plus-laundry-detergent-54-washes-2-484kg",
-              "my-planet-all-purpose-surface-cleaner-600ml",
-              "my-planet-antibacterial-all-purpose-surface-cleaner-1000ml",
-              "my-planet-green-soap-all-purpose-surface-cleaner-1000ml",
-              "my-planet-ocean-fresh-all-purpose-surface-cleaner-1000ml",
-              "my-planet-fruit-and-vegetable-wash-fragrance-free-450ml",
-              "my-planet-platinum-plus-enzyme-dishwashing-gel",
-              "my-planet-blue-hygiene-dishwashing-gel",
-              "my-planet-perle-bio-plus-dishwashing-gel",
-              "my-planet-autodishwash-dishwasher-gel-22-cycles-450ml",
-              "my-planet-cold-fusion-plus-laundry-gel",
-              "my-planet-pure-fusion-plus-laundry-gel",
-              "my-planet-rinse-and-shine-dishwasher-rinse-aid-100-cycles-400ml",
-              "my-planet-crystal-ice-glass-cleaner-spray-1000ml",
-              "my-planet-vinegar-glass-cleaner-spray-1000ml",
-              "baby-planet-all-purpose-surface-cleaner-1000ml"
-            ]
+            "collection": "frontpage",
+            "title": "Усі товари My Planet"
           }
         },
-        "product_tag_yTaHhF": {
-          "type": "product_tag",
+        "collection_bbkLJm": {
+          "type": "collection",
           "settings": {
-            "title": "Універсальні засоби ",
-            "products": [
-              "my-planet-all-purpose-surface-cleaner-600ml",
-              "my-planet-antibacterial-all-purpose-surface-cleaner-1000ml",
-              "my-planet-green-soap-all-purpose-surface-cleaner-1000ml",
-              "my-planet-ocean-fresh-all-purpose-surface-cleaner-1000ml"
-            ]
+            "collection": "for-dishes",
+            "title": "Миття посуду"
           }
         },
-        "product_tag_P7FBYp": {
-          "type": "product_tag",
+        "collection_8GieRT": {
+          "type": "collection",
           "settings": {
-            "title": "Прання",
-            "products": [
-              "my-planet-white-fusion-plus-laundry-detergent-54-washes-2-484kg",
-              "my-planet-cold-fusion-plus-laundry-gel",
-              "my-planet-pure-fusion-plus-laundry-gel"
-            ]
+            "collection": "for-laundry",
+            "title": "Прання"
           }
         },
-        "product_tag_UmQRFL": {
-          "type": "product_tag",
+        "collection_mXTwX8": {
+          "type": "collection",
           "settings": {
-            "title": "Скло",
-            "products": [
-              "my-planet-crystal-ice-glass-cleaner-spray-1000ml",
-              "my-planet-vinegar-glass-cleaner-spray-1000ml"
-            ]
+            "collection": "for-fruits-and-vegetables",
+            "title": "Спеціальні засоби"
           }
         },
-        "product_tag_cBjAeY": {
-          "type": "product_tag",
+        "collection_e4376b": {
+          "type": "collection",
           "settings": {
-            "title": "Миття посуду",
-            "products": [
-              "my-planet-blue-hygiene-dishwashing-gel",
-              "my-planet-perle-bio-plus-dishwashing-gel",
-              "my-planet-platinum-plus-enzyme-dishwashing-gel"
-            ]
+            "collection": "for-glass",
+            "title": "Скло"
           }
         },
-        "product_tag_qKntWh": {
-          "type": "product_tag",
+        "collection_KXEbtX": {
+          "type": "collection",
           "settings": {
-            "title": "Спеціальні засоби",
-            "products": [
-              "my-planet-fruit-and-vegetable-wash-fragrance-free-450ml"
-            ]
+            "collection": "for-dishwashers",
+            "title": "Посудомийна машина"
           }
         },
-        "product_tag_fy433V": {
-          "type": "product_tag",
+        "collection_YFA3Xz": {
+          "type": "collection",
           "settings": {
-            "title": "Посудомийна машина",
-            "products": [
-              "my-planet-rinse-and-shine-dishwasher-rinse-aid-100-cycles-400ml",
-              "my-planet-autodishwash-dishwasher-gel-22-cycles-450ml"
-            ]
+            "collection": "for-surfaces",
+            "title": "Універсальні засоби"
           }
         }
       },
       "block_order": [
-        "product_tag_then7t",
-        "product_tag_yTaHhF",
-        "product_tag_P7FBYp",
-        "product_tag_UmQRFL",
-        "product_tag_cBjAeY",
-        "product_tag_qKntWh",
-        "product_tag_fy433V"
+        "collection_Uptw7E",
+        "collection_bbkLJm",
+        "collection_8GieRT",
+        "collection_mXTwX8",
+        "collection_e4376b",
+        "collection_KXEbtX",
+        "collection_YFA3Xz"
       ],
       "settings": {}
     }
