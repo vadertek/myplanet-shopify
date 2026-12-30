@@ -19,7 +19,7 @@
             "title": "My Planet Bundles",
             "text": "Все необхідне для чистоти та комфорту вашого дому в одному наборі.",
             "image": "shopify://shop_images/Frame_1321317403.png",
-            "button_link": "shopify://collections/frontpage",
+            "button_link": "shopify://collections/my-planet-sets",
             "background_color": "#cce6f4",
             "title_color": "#004172",
             "text_color": "#004172"
@@ -49,6 +49,7 @@
       "blocks": {
         "card_NGmX7m": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/132.png",
             "title": "Для дерева та каменю",
@@ -70,12 +71,13 @@
           "settings": {
             "image": "shopify://shop_images/image_205_26e57036-0d4e-47c7-8f40-35831fc9263a.png",
             "title": "Для підлоги та поверхонь",
-            "link": "",
+            "link": "shopify://collections/for-surfaces",
             "collection": ""
           }
         },
         "card_FWW3yV": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205_fadd5f7e-d59c-4d8f-b8f3-bea457db4bd3.png",
             "title": "Для ванної кімнати",
@@ -88,7 +90,7 @@
           "settings": {
             "image": "shopify://shop_images/image_206_5784af29-6624-4dca-87d6-bfc62397c9c2.png",
             "title": "Для вікон та дзеркал",
-            "link": "",
+            "link": "shopify://collections/for-glass",
             "collection": ""
           }
         },
@@ -97,12 +99,13 @@
           "settings": {
             "image": "shopify://shop_images/image_205_95e3d9c5-7a62-431c-849a-4e8e4be0ec29.png",
             "title": "Для дитячих поверхонь та іграшок",
-            "link": "",
+            "link": "shopify://collections/for-the-little",
             "collection": ""
           }
         },
         "card_4wtLtg": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205_4869b3b9-3573-4d7e-a2f3-fe625d5e0a88.png",
             "title": "Великі формати для родини",
@@ -121,6 +124,7 @@
         },
         "card_nEXpBR": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-2.png",
             "title": "Антибактеріальні засоби",
@@ -130,6 +134,7 @@
         },
         "card_nBEMd7": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-3.png",
             "title": "Ензимні засоби",
@@ -139,6 +144,7 @@
         },
         "card_yjWMMJ": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-4.png",
             "title": "Універсальні засоби",
@@ -148,6 +154,7 @@
         },
         "card_NpJeVN": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-5.png",
             "title": "Для посудомийної машини",
@@ -157,6 +164,7 @@
         },
         "card_ddFUQ3": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-6.png",
             "title": "Догляд за дитячими речами та простором",
@@ -168,13 +176,14 @@
           "type": "card",
           "settings": {
             "image": "shopify://shop_images/image_205-7.png",
-            "title": "Ручне миття посуду",
-            "link": "",
+            "title": "Миття посуду",
+            "link": "shopify://collections/for-dishes",
             "collection": ""
           }
         },
         "card_hB4mCg": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-8.png",
             "title": "Від перших днів життя",
@@ -187,7 +196,7 @@
           "settings": {
             "image": "shopify://shop_images/image_206.png",
             "title": "Для овочів та фруктів",
-            "link": "",
+            "link": "shopify://collections/for-fruits-and-vegetables",
             "collection": ""
           }
         },
@@ -202,6 +211,7 @@
         },
         "card_aCN9wi": {
           "type": "card",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/image_205-10.png",
             "title": "Для складних забруднень",
