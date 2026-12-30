@@ -72,28 +72,32 @@
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/magnific_professional-product-adve_VdycniwMMU_2.png",
-            "text": "Універсальні засоби"
+            "text": "Універсальні засоби",
+            "link": "shopify://collections/for-cleaning"
           }
         },
         "item_B4PGjk": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/magnific_professional-product-adve_VdycniwMMU_2-1.png",
-            "text": "Засоби для кухні"
+            "text": "Засоби для кухні",
+            "link": "shopify://collections/for-the-kitchen"
           }
         },
         "item_ADXjDJ": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/magnific_professional-product-adve_VdycniwMMU_1_7fe276b4-cdf8-4c9a-96bc-feef9b5e0543.png",
-            "text": "Засоби для прання"
+            "text": "Засоби для прання",
+            "link": "shopify://collections/for-laundry"
           }
         },
         "item_8UkBze": {
           "type": "item",
           "settings": {
             "image": "shopify://shop_images/magnific_professional-product-adve_VdycniwMMU_1-1_96d35415-1d04-46d4-a014-0e8b86ef5846.png",
-            "text": "Дитячі засоби"
+            "text": "Дитячі засоби",
+            "link": "shopify://collections/for-the-little"
           }
         }
       },
