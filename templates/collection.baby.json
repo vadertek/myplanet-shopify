@@ -23,18 +23,18 @@
     "mp-collection-grid-b": {
       "type": "mp-collection-grid-b",
       "blocks": {
-        "product_tag_7VPJ7z": {
-          "type": "product_tag",
+        "collection_AnggiA": {
+          "type": "collection",
           "settings": {
-            "title": "Всі",
-            "products": [
-              "baby-planet-antibacterial-surface-spray-325ml",
-              "baby-planet-baby-dish-and-toy-wash-gel-425ml",
-              "baby-planet-sweet-dreams-cotton-laundry-gel",
-              "baby-planet-baby-powder-laundry-gel",
-              "baby-planet-kids-and-toddlers-laundry-gel-38-washes-2204ml",
-              "baby-planet-baby-fabric-softener-40-washes-900ml"
-            ]
+            "collection": "",
+            "title": ""
+          }
+        },
+        "collection_aEnDAU": {
+          "type": "collection",
+          "settings": {
+            "collection": "for-childrens-surfaces",
+            "title": ""
           }
         },
         "product_tag_BmFqei": {
@@ -70,7 +70,8 @@
         }
       },
       "block_order": [
-        "product_tag_7VPJ7z",
+        "collection_AnggiA",
+        "collection_aEnDAU",
         "product_tag_BmFqei",
         "product_tag_tkUfzq",
         "product_tag_L8WTzA"
