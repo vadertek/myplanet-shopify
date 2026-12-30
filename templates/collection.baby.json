@@ -23,10 +23,31 @@
     "mp-collection-grid-b": {
       "type": "mp-collection-grid-b",
       "blocks": {
+        "collection_XbxDF8": {
+          "type": "collection",
+          "settings": {
+            "collection": "test-2",
+            "title": "Усі товари Baby Planet"
+          }
+        },
+        "collection_BHa49A": {
+          "type": "collection",
+          "settings": {
+            "collection": "hypoallergenic-products",
+            "title": ""
+          }
+        },
+        "collection_WbMLiL": {
+          "type": "collection",
+          "settings": {
+            "collection": "for-the-little",
+            "title": ""
+          }
+        },
         "collection_AnggiA": {
           "type": "collection",
           "settings": {
-            "collection": "",
+            "collection": "for-childrens-dishes",
             "title": ""
           }
         },
@@ -36,45 +57,14 @@
             "collection": "for-childrens-surfaces",
             "title": ""
           }
-        },
-        "product_tag_BmFqei": {
-          "type": "product_tag",
-          "settings": {
-            "title": "Засоби для дитячих кімнат",
-            "products": [
-              "baby-planet-all-purpose-surface-cleaner-1000ml",
-              "baby-planet-antibacterial-surface-spray-325ml"
-            ]
-          }
-        },
-        "product_tag_tkUfzq": {
-          "type": "product_tag",
-          "settings": {
-            "title": "Засоби для прання",
-            "products": [
-              "baby-planet-baby-fabric-softener-40-washes-900ml",
-              "baby-planet-baby-powder-laundry-gel",
-              "baby-planet-kids-and-toddlers-laundry-gel-38-washes-2204ml",
-              "baby-planet-sweet-dreams-cotton-laundry-gel"
-            ]
-          }
-        },
-        "product_tag_L8WTzA": {
-          "type": "product_tag",
-          "settings": {
-            "title": "Засоби для миття посуду",
-            "products": [
-              "baby-planet-baby-dish-and-toy-wash-gel-425ml"
-            ]
-          }
         }
       },
       "block_order": [
+        "collection_XbxDF8",
+        "collection_BHa49A",
+        "collection_WbMLiL",
         "collection_AnggiA",
-        "collection_aEnDAU",
-        "product_tag_BmFqei",
-        "product_tag_tkUfzq",
-        "product_tag_L8WTzA"
+        "collection_aEnDAU"
       ],
       "settings": {}
     }
