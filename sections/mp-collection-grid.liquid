@@ -11,7 +11,7 @@
               aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
               {{ block.shopify_attributes }}
             >
-              {{ block.settings.title }}
+              {{ block.settings.title | default: block.settings.collection.title | default: 'Collection' }}
             </button>
           {%- endfor -%}
         </div>
@@ -22,9 +22,18 @@
           id="collection-tag-panel-{{ section.id }}-{{ block.id }}"
           class="{% unless forloop.first %}hidden{% endunless %}"
         >
-          {%- if block.settings.products.count > 0 -%}
+          {%- liquid
+            if block.type == 'collection'
+              assign tag_products = block.settings.collection.products
+              assign tag_products_count = block.settings.collection.products_count | default: 0
+            else
+              assign tag_products = block.settings.products
+              assign tag_products_count = block.settings.products.count | default: 0
+            endif
+          -%}
+          {%- if tag_products_count > 0 -%}
             <div class="grid grid-cols-2 gap-5 pt-8 md:grid-cols-4 md:gap-7 md:pt-10">
-              {%- for product in block.settings.products -%}
+              {%- for product in tag_products -%}
                 <article class="relative flex min-w-0 flex-col">
                   {% render 'mp-product-card-image', product: product %}
 
@@ -104,6 +113,24 @@
           "id": "products",
           "label": "Products",
           "limit": 24
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "Collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection",
+          "info": "Shows up to 50 products in the collection's sort order."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Tag title",
+          "info": "Leave empty to use the collection title."
         }
       ]
     }
